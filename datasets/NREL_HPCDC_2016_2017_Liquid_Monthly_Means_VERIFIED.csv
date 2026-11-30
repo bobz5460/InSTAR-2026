@@ -1,0 +1,13 @@
+source_month,liquid_heat_flow_kW,coolant_supply_C,coolant_return_C,measurement_type,source_url
+Sep-16,623.6,23.3,35.9,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Oct-16,695.3,22.8,36.5,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Nov-16,706,22.5,36.7,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Dec-16,728.7,22.3,36.9,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Jan-17,757.2,22,36.9,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Feb-17,771.2,22.6,36.9,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Mar-17,787.1,23,36.6,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Apr-17,704.4,22.8,35.8,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+May-17,733,22.4,36.8,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Jun-17,726.5,23,36.7,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Jul-17,707.2,23.5,36.5,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv
+Aug-17,731.9,23.1,36.6,published_monthly_observation,https://github.com/M-D-Murphy/Data-Centre-Waste-Heat/blob/main/HPCDC_Liquid_Monthly_Mean.csv

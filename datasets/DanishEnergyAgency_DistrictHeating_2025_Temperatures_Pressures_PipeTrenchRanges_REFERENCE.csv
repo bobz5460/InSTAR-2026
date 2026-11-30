@@ -1,0 +1,10 @@
+parameter,description,lower_value,upper_value,unit,lower_K_if_applicable,upper_K_if_applicable,converted_unit,applicability_notes,source_printed_page,source_url
+district_heating_distribution_supply,typical DH distribution supply temperature,70,95,degC,343.15,368.15,K,Typical existing-network range in Danish 2025 district heating chapter,82,https://ens.dk/media/7680/download
+district_heating_low_supply,lower DH distribution supply temperature during summer,55,60,degC,328.15,333.15,K,Not a guarantee for winter or unretrofitted buildings,82,https://ens.dk/media/7680/download
+district_heating_floor_heat,floor heating water requirement,30,35,degC,303.15,308.15,K,"Temperature required by a low-temperature end use, NOT network supply",82,https://ens.dk/media/7680/download
+district_heating_DHW,minimum hot water production temperature indicated,50,,degC,323.15,,K,Document says at least 50 degC; sanitary control requires appropriate design,82,https://ens.dk/media/7680/download
+district_heating_distribution_pressure,typical DH distribution pressure,6.5,16,bar,,,,"Reference range, not a chosen pipe pressure or head loss",82,https://ens.dk/media/7680/download
+trench_single_paved,trench width single pipes paved,0.6,1.2,m,,,,Installation planning parameter only,82,https://ens.dk/media/7680/download
+trench_single_unpaved,trench width single pipes unpaved,1.75,2.4,m,,,,Installation planning parameter only,82,https://ens.dk/media/7680/download
+trench_twin_paved,trench width twin pipes paved,0.4,0.7,m,,,,Installation planning parameter only,82,https://ens.dk/media/7680/download
+trench_twin_unpaved,trench width twin pipes unpaved,1.5,1.8,m,,,,Installation planning parameter only,82,https://ens.dk/media/7680/download

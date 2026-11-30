@@ -1,0 +1,11 @@
+utilization_percent,modeled_component_power_fraction_of_TDP,provenance,source_url
+10,0.2,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+20,0.28,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+30,0.36,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+40,0.44,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+50,0.53,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+60,0.62,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+70,0.7,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+80,0.79,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+90,0.88,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
+100,0.95,Reference derating factors from GreenSKU CPU.yaml (not measured IT power curve for 2018),https://github.com/Azure/AzurePublicDataset/tree/master/analysis/GreenSKU-Framework/data/carbon_data/CPU.yaml
