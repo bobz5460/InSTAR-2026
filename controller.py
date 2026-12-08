@@ -1,6 +1,6 @@
 class Controller:
 
-    def allocate_heat(self, hour):
+    def allocate_heat(self, hour, previous_result):
 
         available = hour.data_center.available_heat_W
         districts = hour.districts

@@ -17,7 +17,7 @@ class SimulationRunner:
 
         for hour in data:
 
-            decisions = self.controller.allocate_heat(hour)
+            decisions = self.controller.allocate_heat(hour, self.results[-1] if self.results else None)
 
             result = self.model.simulate(hour, decisions)
 
