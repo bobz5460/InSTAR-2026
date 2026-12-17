@@ -9,8 +9,9 @@ from OMPython import OMCSessionLocal
 
 
 class ModelicaInterface:
-    def __init__(self):
+    def __init__(self, output_path=None):
         self.omc = OMCSessionLocal()
+        self.output_path = output_path
         self.model = None
         self.model_name = ""
         self.network = None
@@ -41,7 +42,13 @@ class ModelicaInterface:
         inputs = [self._inputs(sample, allocation) for sample, allocation in zip(samples, decisions, strict=True)]
         stop_time = times[-1] or 900
         intervals = max(1, len(samples) - 1)
-        outputs = r"heat_exchanger_heat_W|(heat_pump_heat_W|backup_heat_W)\[[1-4]\]"
+        outputs = (
+            r"heat_exchanger_heat_W|"
+            r"(data_center_heat_extracted_W|recovered_heat_W|heat_pump_heat_W|"
+            r"supply_pipe_heat_loss_W|return_pipe_heat_loss_W|backup_heat_W|"
+            r"backup_input_power_W|heat_pump_power_W|circulation_power_W|"
+            r"heat_pump_COP|district_supply_temperature_K)\[[1-4]\]"
+        )
 
         with TemporaryDirectory(prefix="instar-") as directory:
             workdir = Path(directory)
@@ -88,7 +95,33 @@ class ModelicaInterface:
 
         if any(time not in results for time in times):
             raise RuntimeError("OpenModelica did not return every requested sample time.")
-        return [results[time] for time in times]
+        ordered_results = [results[time] for time in times]
+        if self.output_path is not None:
+            self._export(samples, times, ordered_results)
+        return ordered_results
+
+    def _export(self, samples, times, results):
+        path = Path(self.output_path)
+        with_inputs = path.with_name(f"{path.stem}-with-inputs.csv")
+        columns = list(results[0])
+        districts = [f"heating_demand_W[{i}]" for i in range(1, len(samples[0].districts) + 1)]
+        data_columns = ["available_heat_W", *districts, *columns]
+
+        with path.open("w", newline="", encoding="utf-8") as model_file, with_inputs.open(
+            "w", newline="", encoding="utf-8"
+        ) as combined_file:
+            model_writer = csv.writer(model_file, quoting=csv.QUOTE_NONNUMERIC)
+            combined_writer = csv.writer(combined_file)
+            model_writer.writerow(["time", *data_columns])
+            combined_writer.writerow(["time", "timestamp", *data_columns])
+            for sample, time, result in zip(samples, times, results, strict=True):
+                values = [
+                    sample.data_center.available_heat_W,
+                    *(district.heating_demand_W for district in sample.districts),
+                    *(result[column] for column in columns),
+                ]
+                model_writer.writerow([time, *values])
+                combined_writer.writerow([time, sample.timestamp.isoformat(sep=" "), *values])
 
     def _inputs(self, sample, allocation):
         values = {
