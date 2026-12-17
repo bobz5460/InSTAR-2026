@@ -1,3 +1,7 @@
+import csv
+from datetime import datetime
+
+
 class DataCenterData:
     def __init__(self):
         self.available_heat_W = None
@@ -174,3 +178,70 @@ class DataProvider:
 
     def get_quality_report(self):
         raise NotImplementedError
+
+
+class CsvDataProvider(DataProvider):
+    # Modelica branch order and default design loads.
+    DISTRICTS = (
+        ("office_commercial", 12e6, ("commercial_FullServiceRestaurant", "commercial_Grocery",
+                                    "commercial_LargeOffice", "commercial_MediumOffice", "commercial_Warehouse")),
+        ("schools_institutions", 14e6, ("commercial_PrimarySchool",)),
+        ("residential", 18e6, ("residential_MobileHome", "residential_SingleFamilyAttached",
+                               "residential_SingleFamilyDetached")),
+        ("mixed", 12e6, ("commercial_Hospital", "commercial_LargeHotel", "commercial_Outpatient",
+                         "commercial_SmallHotel", "residential_MultiFamily2to4Units", "residential_MultiFamily5PlusUnits")),
+    )
+
+    def __init__(self, file_path):
+        self.file_path = file_path
+        self.network = NetworkConfig()
+        self.data = []
+        for district_id, design_peak, _ in self.DISTRICTS:
+            district = DistrictConfig()
+            district.district_id = district_id
+            district.design_peak_demand_W = design_peak
+            self.network.districts.append(district)
+
+    def load_data(self):
+        with open(self.file_path, newline="", encoding="utf-8-sig") as source:
+            rows = list(csv.DictReader(source))
+        if not rows:
+            raise ValueError(f"No simulation data in {self.file_path}")
+
+        # Statewide building-type demand provides the profile shape for each branch.
+        profiles = [
+            [sum(float(row[f"{prefix}_heating_demand_W"]) for prefix in prefixes) for row in rows]
+            for _, _, prefixes in self.DISTRICTS
+        ]
+        peaks = [max(profile) for profile in profiles]
+        self.data = []
+        for index, row in enumerate(rows):
+            sample = SimulationInput()
+            sample.timestamp = datetime.fromisoformat(row["timestamp"])
+            dc = sample.data_center = DataCenterData()
+            dc.available_heat_W = max(0.0, float(row["available_heat_W"]))
+            dc.coolant_supply_temperature_K = float(row["coolant_supply_temperature_K"])
+            dc.coolant_return_temperature_K = float(row["coolant_return_temperature_K"])
+            if row["coolant_mass_flow_kg_s"]:
+                dc.coolant_mass_flow_kg_s = float(row["coolant_mass_flow_kg_s"])
+            else:
+                temperature_drop = dc.coolant_return_temperature_K - dc.coolant_supply_temperature_K
+                dc.coolant_mass_flow_kg_s = dc.available_heat_W / (4184 * temperature_drop)
+
+            sample.weather = WeatherData()
+            sample.weather.outdoor_temperature_K = float(row["outdoor_temperature_K"])
+            sample.weather.ground_temperature_K = float(row["ground_temperature_K"] or 285.15)
+
+            for config, profile, peak in zip(self.network.districts, profiles, peaks):
+                district = DistrictData()
+                district.district_id = config.district_id
+                district.heating_demand_W = config.design_peak_demand_W * profile[index] / peak if peak else 0.0
+                district.return_temperature_K = 318.15
+                sample.districts.append(district)
+            self.data.append(sample)
+
+    def get_network_config(self):
+        return self.network
+
+    def get_all_data(self):
+        return self.data

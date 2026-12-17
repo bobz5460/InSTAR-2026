@@ -1,6 +1,6 @@
 within ;
 model DataCenterHeatReuse
-  "Steady-state heat recovery network with four district heating branches"
+  "Heat recovery network with four district heating branches"
   import SI = Modelica.Units.SI;
   package Medium = Buildings.Media.Water;
 
@@ -75,6 +75,7 @@ model DataCenterHeatReuse
       use_riseTime=false)
       annotation (Placement(transformation(extent={{-102,-10},{-82,10}})));
 
+    // Stored heat lets the pipes exchange heat with the ground during zero flow.
     Buildings.Fluid.FixedResistances.Pipe supplyPipe(
       redeclare package Medium=Medium,
       length=pipe_length_m,
@@ -84,7 +85,7 @@ model DataCenterHeatReuse
       lambdaIns=pipe_insulation_conductivity_W_mK,
       m_flow_nominal=nominal_recovery_flow_kg_s,
       nSeg=1,
-      energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
+      energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
       allowFlowReversal=false)
       annotation (Placement(transformation(extent={{-64,-10},{-44,10}})));
 
@@ -97,7 +98,7 @@ model DataCenterHeatReuse
       lambdaIns=pipe_insulation_conductivity_W_mK,
       m_flow_nominal=nominal_recovery_flow_kg_s,
       nSeg=1,
-      energyDynamics=Modelica.Fluid.Types.Dynamics.SteadyState,
+      energyDynamics=Modelica.Fluid.Types.Dynamics.FixedInitial,
       allowFlowReversal=false)
       annotation (Placement(transformation(extent={{-44,-80},{-64,-60}})));
 

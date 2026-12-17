@@ -7,23 +7,19 @@ class SimulationRunner:
         self.results = []
 
     def setup(self):
+        print("Loading dataset...", flush=True)
         self.data_provider.load_data()
 
         network = self.data_provider.get_network_config()
+        print("Loading Modelica model...", flush=True)
         self.model.setup(network)
 
-    def run(self):
-        data = self.data_provider.get_all_data()
-
-        for hour in data:
-
-            decisions = self.controller.allocate_heat(hour, self.results[-1] if self.results else None)
-
-            result = self.model.simulate(hour, decisions)
-
-            self.results.append({
-                "timestamp": hour.timestamp,
-                "result": result
-            })
-
+    def run(self, limit=None):
+        samples = self.data_provider.get_all_data()[:limit]
+        decisions = [self.controller.allocate_heat(sample, None) for sample in samples]
+        outputs = self.model.simulate(samples, decisions)
+        self.results = [
+            {"timestamp": sample.timestamp, "result": result}
+            for sample, result in zip(samples, outputs, strict=True)
+        ]
         return self.results
